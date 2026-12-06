@@ -16,19 +16,11 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    container: mcr.microsoft.com/dotnet/sdk:6.0-focal@sha256:525ce79a6f545131df515ce34f7ee086eb18e4d707eff9676b2678f2f23b6d9e
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
-        lfs: true
         persist-credentials: false
-    - name: Set up Git LFS
-      run: |
-        sudo apt-get install git-lfs
-        git lfs install
-    - name: Setup .NET
-      uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
-      with:
-        dotnet-version: '6.0'
     - name: Restore dependencies
       run: dotnet restore
     - name: Build
