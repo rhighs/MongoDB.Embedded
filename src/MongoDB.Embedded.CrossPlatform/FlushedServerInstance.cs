@@ -43,7 +43,6 @@ public class FlushedServerInstance : IDisposable
         }
     }
 
-#pragma warning disable CS8602, CS8604
     public void Dispose()
     {
         _logger.LogInformation(
@@ -58,5 +57,4 @@ public class FlushedServerInstance : IDisposable
     {
         _server.Dispose();
     }
-#pragma warning restore CS8602, CS8604
 }

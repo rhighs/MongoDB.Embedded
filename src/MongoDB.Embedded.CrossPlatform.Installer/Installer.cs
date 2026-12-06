@@ -44,7 +44,7 @@ public class InstallMongodTask : Microsoft.Build.Utilities.Task
         return localFileName;
     }
 
-    private static (string os, string arch) GetPlaformInfo()
+    private static (string os, string arch) GetPlatformInfo()
     {
         string os = "windows";
         if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
@@ -62,11 +62,11 @@ public class InstallMongodTask : Microsoft.Build.Utilities.Task
 
     private string GetPackagePath()
     {
-        (string os, string architecture) = GetPlaformInfo();
+        (string os, string architecture) = GetPlatformInfo();
         if (architecture != "arm64" && architecture != "x86_64")
         {
             Log.LogWarning(
-                $"donwloading binary for architecture {architecture} might be unsupported! trying..."
+                $"downloading binary for architecture {architecture} might be unsupported! trying..."
             );
         }
 
@@ -77,7 +77,7 @@ public class InstallMongodTask : Microsoft.Build.Utilities.Task
         else if (architecture != "arm64")
         {
             Log.LogWarning(
-                $"donwloading binary for architecture {architecture} might be unsupported! trying..."
+                $"downloading binary for architecture {architecture} might be unsupported! trying..."
             );
         }
 
@@ -128,7 +128,6 @@ public class InstallMongodTask : Microsoft.Build.Utilities.Task
         Directory.CreateDirectory(destinationPath);
         string unpackedDirectory = UnpackFile(packagePath);
 
-        // this is needed as the dir name inside the tar/zip archive is pretty much random
         var directories = Directory.GetDirectories(unpackedDirectory);
         if (directories.Length == 0)
         {
@@ -159,7 +158,6 @@ public class InstallMongodTask : Microsoft.Build.Utilities.Task
         );
     }
 
-#pragma warning disable CS8604
     private string UnpackFile(string packagePath)
     {
         string unpackedDirectory = Path.Combine(
@@ -187,7 +185,6 @@ public class InstallMongodTask : Microsoft.Build.Utilities.Task
 
         return unpackedDirectory;
     }
-#pragma warning restore CS8604
 
     private void ExtractTgz(string gzArchiveName, string destFolder)
     {

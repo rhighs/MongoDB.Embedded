@@ -45,17 +45,16 @@ public class ManagedServerInstance : IDisposable
                 logEnabled: true,
                 logAction: (string message) =>
                     _logger.LogInformation(
-                        $"[ManagedServerIstance -> {_filePath}:{_memberName}:{_lineNumber}]: {message}"
+                        $"[ManagedServerInstance -> {_filePath}:{_memberName}:{_lineNumber}]: {message}"
                     )
             );
         }
     }
 
-#pragma warning disable CS8602, CS8604
     public void Dispose()
     {
         _logger.LogInformation(
-            $"[ManagedServerIstance -> {_filePath}:{_memberName}:{_lineNumber}]: disposing server manager"
+            $"[ManagedServerInstance -> {_filePath}:{_memberName}:{_lineNumber}]: disposing server manager"
         );
     }
 
@@ -63,7 +62,6 @@ public class ManagedServerInstance : IDisposable
     {
         _server.Dispose();
     }
-#pragma warning restore CS8602, CS8604
 
     ~ManagedServerInstance() => Dispose();
 }
