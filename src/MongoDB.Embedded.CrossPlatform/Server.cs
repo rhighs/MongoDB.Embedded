@@ -50,7 +50,7 @@ public class Server : IDisposable
 
     public bool Active { get; private set; } = false;
 
-    private static (string os, string arch) GetPlaformInfo()
+    private static (string os, string arch) GetPlatformInfo()
     {
         string os = "windows";
         if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
@@ -130,7 +130,7 @@ public class Server : IDisposable
         }
         else
         {
-            CopyEmbededFiles("mongod.mongod", _name);
+            CopyEmbeddedFiles("mongod.mongod", _name);
         }
 
         _processFileName = Path.Combine(_path, _name + PlatformExeExt());
@@ -138,22 +138,16 @@ public class Server : IDisposable
 
         if (_platform != OSPlatform.Windows)
         {
-#pragma warning disable CA1416
             if (!Chmod(_processFileName))
             {
                 throw new Exception($"could not edit file mode for process file: {_processFileName}");
             }
-            // File.SetUnixFileMode(
-            //     _processFileName,
-            //     UnixFileMode.UserExecute | UnixFileMode.UserRead | UnixFileMode.UserWrite
-            // );
-#pragma warning restore CA1416
         }
 
         _processArgs = string.Format(format, _dbPath, _port, _logPath);
         if (!initOnly)
         {
-            (string os, string architecture) = GetPlaformInfo();
+            (string os, string architecture) = GetPlatformInfo();
             _logAction($"Starting mongod server for platform {os}-{architecture}");
             Start();
         }
@@ -165,7 +159,6 @@ public class Server : IDisposable
 
     ~Server() => Dispose();
 
-#pragma warning disable CS8602
     private void CopyFilesystemFiles(string srcPath, string dstPath)
     {
         var dstStreamPath = Path.Combine(_path, dstPath + PlatformExeExt());
@@ -176,11 +169,10 @@ public class Server : IDisposable
         }
     }
 
-    private void CopyEmbededFiles(string FName, string SName)
+    private void CopyEmbeddedFiles(string FName, string SName)
     {
         var assembly = typeof(Server).Assembly;
 
-        // Get all embedded resource names
         var resourceNames = assembly.GetManifestResourceNames();
         Console.WriteLine("Available embedded resources:");
         foreach (var resourceName in resourceNames)
@@ -199,7 +191,6 @@ public class Server : IDisposable
             resourceStream.CopyTo(fileStream);
         }
     }
-#pragma warning restore CS8602
 
     public MongoClientSettings Settings
     {
@@ -265,15 +256,12 @@ public class Server : IDisposable
 
         if (Directory.Exists(_path))
         {
-#pragma warning disable CS8602, CS8604
             _logAction($"deleting working path at {_path}");
-#pragma warning restore CS8602, CS8604
             Directory.Delete(_path, true);
         }
     }
 
     #region process_procs
-#pragma warning disable CS8602, CS8604
     private void StartMongodProcess(string processFileName, string args)
     {
         var startInfo = new ProcessStartInfo
@@ -292,9 +280,7 @@ public class Server : IDisposable
 
         if (_platform == OSPlatform.Windows)
         {
-#pragma warning disable CA1416
             startInfo.LoadUserProfile = false;
-#pragma warning restore CA1416
         }
 
         _process = new Process { StartInfo = startInfo };
@@ -379,7 +365,6 @@ public class Server : IDisposable
             Directory.Delete(_logPath, true);
         }
     }
-#pragma warning restore CS8602, CS8604
     #endregion
 
     private void LogInCurrentStdout(string message)
@@ -390,7 +375,6 @@ public class Server : IDisposable
         }
     }
 
-    // starting a process is sorta needed, net6.0 does not provide useful APIs for this yet
     private bool Chmod(string filePath, string permissions = "700")
     {
         try
